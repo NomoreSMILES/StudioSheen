@@ -28,7 +28,7 @@ nav {
     height: 150px;
     background-color:#171719ef;
     position: relative;
-    z-index: 3;
+    z-index: 6;
 }
 
 .NavList {
@@ -84,6 +84,12 @@ nav {
     transform: translate(-50%,-50%);
     cursor: pointer;
 }
+.menu-button {
+    display: none;
+    border: 0;
+    background: transparent;
+    padding: 0;
+}
 .HoverBorder {
     background-color: transparent;
     width: 100%;
@@ -109,26 +115,22 @@ nav ul li:hover .HoverBorder{
 }
 
 .MobileNav {
-    height: 100vh;
-    width: 250px;
+    height: 100dvh;
+    width: min(85vw, 360px);
     background-color: #171719ef;
     position: fixed;
+    top: 0;
+    right: 0;
     z-index: 5;
-    transform: translateX(280%);
+    transform: translateX(100%);
     display: none;
-    transition: 1s;
+    transition: transform .3s ease;
+    box-shadow: -10px 0 30px rgba(0, 0, 0, .2);
 }
 
 .MobileNav.open
 {
-    height: 1000px;
-    width: 250px;
-    background-color: #171719ef;
-    position: fixed;
-    z-index: 5;
-    transform: translateX(180%);
-    transition: 1s;
-   
+    transform: translateX(0);
 }
 
 .MobileNav .NavList {
@@ -695,51 +697,149 @@ position: relative;
 
 /* Responsive Styles */
 @media (max-width: 1100px) {
-
-    .HeroText {
-    position: relative;
-    left: 70%;
-    transform: translateX(-50%);
-    align-items: center;
-}
-
-
-    nav ul {
-        visibility: hidden;
+    body {
+        overflow-x: hidden;
     }
 
+    nav {
+        height: 96px;
+    }
 
+    nav > .NavList {
+        display: none;
+    }
+
+    .logo {
+        width: 68px;
+        height: 68px;
+        margin-left: 24px;
+    }
+
+    .menu-button {
+        display: flex;
+        position: absolute;
+        top: 50%;
+        right: 22px;
+        width: 52px;
+        height: 52px;
+        align-items: center;
+        justify-content: center;
+        transform: translateY(-50%);
+        cursor: pointer;
+    }
 
     .menuIcon {
-    color: #E3D8CC;
-    font-size: 100px;
-    position: relative;
-    visibility: visible;
-}
+        position: static;
+        visibility: visible;
+        transform: none;
+        margin: 0;
+        color: #E3D8CC;
+        font-size: 42px;
+        line-height: 1;
+    }
 
+    .menu-button:focus-visible,
+    .MobileNav a:focus-visible {
+        outline: 2px solid #C5A15B;
+        outline-offset: 4px;
+    }
 
-.MobileNav {
-    display: block;
-}
+    .MobileNav {
+        display: block;
+        padding: 116px 28px 32px;
+    }
+
+    .MobileNav .NavList {
+        position: static;
+        display: flex;
+        width: 100%;
+        margin: 0;
+        transform: none;
+        align-items: stretch;
+        gap: 10px;
+    }
+
+    .MobileNav .NavList li {
+        width: 100%;
+        margin: 0;
+    }
+
+    .MobileNav .NavList li a {
+        display: block;
+        padding: 13px 0;
+        font-size: 24px;
+    }
+
+    .MobileNav .HoverBorder {
+        margin-top: 0;
+    }
+
+    .MobileNav .NavList li:hover .HoverBorder,
+    .MobileNav .NavList li:focus-within .HoverBorder {
+        margin-top: 0;
+    }
+
+    .Hero,
+    .BackGroundImage,
+    .Overlay {
+        height: min(760px, calc(100svh - 96px));
+        min-height: 600px;
+    }
+
+    .HeroText {
+        position: static;
+        display: flex;
+        width: min(100%, 760px);
+        height: auto;
+        margin: 0;
+        padding: 0 7%;
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: center;
+        gap: 20px;
+    }
+
+    .HeroText .Heading,
+    .HeroText .HomeInfo,
+    .HeroText .LearnMoreButton {
+        position: static;
+        top: auto;
+        left: auto;
+        transform: none;
+        margin: 0;
+    }
+
+    .HeroText .Heading {
+        font-size: clamp(72px, 12vw, 130px);
+        line-height: .95;
+    }
+
+    .HeroText .HomeInfo {
+        order: -1;
+        width: auto;
+        height: auto;
+        font-size: clamp(20px, 3vw, 28px);
+        letter-spacing: 2px;
+    }
+
+    .HeroText .LearnMoreButton {
+        width: 200px;
+        height: 62px;
+    }
 
     .Services {
+        min-height: auto;
+        padding: 60px 24px;
         flex-direction: column;
         align-items: center;
-
-        padding: 60px 20px;
-
-        min-height: auto;
         gap: 30px;
-
-        margin-top: 0;
     }
 
     .Service {
         width: 100%;
-        max-width: 500px;
-        min-height: 600px;
-
-        padding: 30px 25px;
+        max-width: 540px;
+        min-height: 580px;
+        padding: 32px 28px;
     }
 
     .Service h1 {
@@ -754,123 +854,268 @@ position: relative;
         max-width: 280px;
     }
 
+    .AboutSheena {
+        height: auto;
+        min-height: 0;
+        padding: 56px 24px;
+        flex-direction: column;
+        align-items: center;
+        gap: 28px;
+    }
+
+    .AboutStudio,
+    .Sheena,
+    .SheenaText {
+        position: static;
+        margin: 0;
+    }
+
+    .AboutStudio {
+        font-size: clamp(44px, 8vw, 64px);
+        text-align: center;
+    }
+
+    .Sheena {
+        width: min(300px, 76vw);
+        height: auto;
+        aspect-ratio: 1;
+        object-fit: cover;
+    }
+
+    .SheenaText {
+        width: min(100%, 650px);
+        font-size: clamp(20px, 3vw, 28px);
+        line-height: 1.35;
+        text-align: center;
+    }
+
+    .Reviews {
+        height: auto;
+        padding: 56px 24px 48px;
+    }
+
+    .Reviews h1,
+    .Reviews h2 {
+        position: static;
+        width: auto;
+        margin: 0;
+        transform: none;
+        text-align: center;
+    }
+
+    .Reviews h1 {
+        font-size: clamp(40px, 7vw, 56px);
+    }
+
+    .Reviews h2 {
+        margin-top: 16px;
+        font-size: clamp(20px, 3.5vw, 30px);
+        line-height: 1.25;
+    }
+
+    .Reviews > br {
+        display: none;
+    }
+
+    .slideshow-container {
+        width: min(100%, 620px);
+        height: auto;
+        min-height: 0;
+        margin-top: 42px;
+    }
+
+    .ReviewBG {
+        display: flex;
+        width: 100%;
+        height: auto;
+        min-height: 0;
+        padding: 22px 20px 28px;
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+    }
+
+    .HairCutReview,
+    .ReviewText,
+    .ReviewPFP,
+    .ReviewName {
+        position: static;
+        margin: 0;
+        transform: none;
+    }
+
+    .HairCutReview {
+        width: 100%;
+        height: auto;
+        aspect-ratio: 1.25 / 1;
+        object-fit: cover;
+    }
+
+    .BlackLine {
+        display: none;
+    }
+
+    .ReviewText {
+        width: auto;
+        height: auto;
+        font-size: clamp(18px, 3vw, 24px);
+        line-height: 1.45;
+    }
+
+    .ReviewPFP {
+        width: 76px;
+        height: 76px;
+    }
+
+    .ReviewName {
+        width: auto;
+        height: auto;
+        font-size: 24px;
+        text-align: center;
+    }
+
+    .dots {
+        top: auto;
+        left: auto;
+        width: auto;
+        margin-top: 20px;
+    }
+
+    .site-footer {
+        margin-top: 0;
+    }
+}
+
+@media (max-width: 600px) {
+    nav {
+        height: 76px;
+    }
+
+    .logo {
+        width: 54px;
+        height: 54px;
+        margin-left: 16px;
+    }
+
+    .menu-button {
+        right: 10px;
+    }
+
+    .MobileNav {
+        padding: 94px 24px 28px;
+    }
+
+    .Hero,
+    .BackGroundImage,
+    .Overlay {
+        height: calc(100svh - 76px);
+        min-height: 540px;
+    }
+
+    .HeroText {
+        padding: 0 24px;
+        gap: 18px;
+    }
+
+    .HeroText .Heading {
+        font-size: clamp(64px, 18vw, 88px);
+    }
+
+    .HeroText .HomeInfo {
+        font-size: 17px;
+        letter-spacing: 1.5px;
+        line-height: 1.35;
+    }
+
+    .Services {
+        padding: 44px 16px;
+        gap: 24px;
+    }
+
+    .Service {
+        min-height: 520px;
+        padding: 26px 20px;
+    }
+
+    .Service h1 {
+        margin: 12px 0 28px;
+        font-size: 48px;
+    }
+
+    .Service h1::before,
+    .Service h1::after {
+        width: 16px;
+        height: 16px;
+        top: 8%;
+    }
+
+    .Service h1::before {
+        transform: translate(-28px);
+    }
+
+    .Service h1::after {
+        transform: translate(28px);
+    }
+
+    .Service .FutureImg {
+        max-width: 240px;
+        margin-bottom: 26px;
+    }
 
     .AboutSheena {
-        height: 950px;
+        padding: 46px 20px;
+        gap: 24px;
     }
-.AboutStudio {
 
-    font-size: 50px;
-}
-.SheenaText {
-    position: absolute;
-    top: 45%;
-    font-size: 30px;
-    width: 550px;
-}
+    .AboutStudio {
+        font-size: 42px;
+    }
 
-.Sheena {
-    position: absolute;
-    background-color: yellow;
-    width: 300px;
-    height: 300px;
-    top: 10%;
-}
+    .SheenaText {
+        font-size: 20px;
+    }
 
-.Reviews h1 {
-    width: 450px;
-    font-size: 50px;
-}
-.Reviews h2 {
-    width: 450px;
-    font-size: 40px;
-    text-align: center;
-    margin-bottom: 20px;
-}
+    .Reviews {
+        padding: 46px 16px 40px;
+    }
 
-.ReviewBG {
-    width: 520px;
-    height: 900px;
-}
+    .Reviews h1 {
+        font-size: 38px;
+        line-height: 1.05;
+    }
 
-.BlackLine {
-    display: none;
-}
+    .Reviews h2 {
+        font-size: 19px;
+    }
 
-.HairCutReview {
-    width: 400px;
-    height: 400px;
-    top: 25%;
-    left: 50%;
-    
+    .slideshow-container {
+        margin-top: 30px;
+    }
+
+    .ReviewBG {
+        padding: 16px 14px 22px;
+        gap: 16px;
+    }
+
+    .HairCutReview {
+        aspect-ratio: 1 / .85;
+    }
+
+    .ReviewText {
+        font-size: 17px;
+    }
+
+    .ReviewName {
+        font-size: 21px;
+    }
 }
 
-.ReviewText {
-    width: 400px;
-    height: 400px;
-    left: 50%;
-    top: 75%;
-    font-size: 25px;
-}
-
-.ReviewPFP {
-    width: 75px;
-    height: 75px;
-    top: 89%;
-    left: 10%;
-
-}
-
-.ReviewName {
-    width: 250px;
-    height: 100px;
-    top: 92%;
-    left: 20%;
-    text-align: center;
-    font-size: 25px;
-}
-
-.dots {
-    top: -9.6%;
-    left: 30%;
-}
-
-.Reviews {
-    height: 90vh;
-}
-
-
-    
-.Service h1::before {
-    content: " ";
-    height: 25px;
-    background-color: black;
-    position: absolute;
-    top: 10%;
-    transform: translate(-30px);
-    width: 25px;
-    border-radius: 100%;
-}
-
-.Service h1::after {
-    content: " ";
-    height: 25px;
-    background-color: black;
-    position: absolute;
-    top: 10%;
-    transform: translate(30px);
-    width: 25px;
-    border-radius: 100%;
-}
-
-
-}
-
-/* Phone Styles */
-@media (max-width: 600px) {
-.Services {
-    display: flex;
-    flex-direction: column;
-}
-
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+        animation-duration: .01ms !important;
+    }
 }

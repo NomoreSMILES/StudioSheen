@@ -17,22 +17,24 @@
     <nav>
         <img src="Images/StudioSheenLogoEditedWhite.png" alt="Studio Sheen" class="logo">
         
-        <ul class="NavList ">
+        <ul class="NavList">
             <li> <a href="index.html" class="league-spartan">Home</a> <div class="HoverBorder"></div></li>
             <li> <a href="Pricing.html" class="league-spartan">Pricing </a><div class="HoverBorder"></div></li>
             <li><a href="Location.html" class="league-spartan">Location </a><div class="HoverBorder"></div></li>
-            <li> <a href="Socials.html" class="league-spartan">Social <div class="HoverBorder"></a></div></li>
+            <li> <a href="Socials.html" class="league-spartan">Social</a><div class="HoverBorder"></div></li>
             <li> <a href="More.html" class="league-spartan">Learn More </a><div class="HoverBorder"></div></li>
             
         </ul>
-        <span class="material-symbols-outlined menuIcon" onclick="MobileNavOpen()" id="MenuButton">menu</span>
+        <button class="menu-button" type="button" id="MenuButton" aria-controls="MobileNav" aria-expanded="false" aria-label="Open navigation menu">
+            <span class="material-symbols-outlined menuIcon" id="MenuIcon" aria-hidden="true">menu</span>
+        </button>
     </nav>
-    <div class="MobileNav " id="MobileNav">
-        <ul class="NavList ">
+    <div class="MobileNav" id="MobileNav" aria-hidden="true">
+        <ul class="NavList">
             <li> <a href="index.html" class="league-spartan">Home</a> <div class="HoverBorder"></div></li>
             <li> <a href="Pricing.html" class="league-spartan">Pricing </a><div class="HoverBorder"></div></li>
             <li><a href="Location.html" class="league-spartan">Location </a><div class="HoverBorder"></div></li>
-            <li> <a href="Socials.html" class="league-spartan">Social <div class="HoverBorder"></a></div></li>
+            <li> <a href="Socials.html" class="league-spartan">Social</a><div class="HoverBorder"></div></li>
             <li> <a href="More.html" class="league-spartan">Learn More </a><div class="HoverBorder"></div></li>
         </ul>
     </div>
@@ -133,7 +135,6 @@
   <span class="dot" onclick="currentSlide(3)"></span>
 </div>
 </section>
-</section>
 
 <footer class="site-footer">
 
@@ -148,7 +149,7 @@
                 look and feel your best.
             </p>
 
-            <a href="learn-more.html" class="footer-link">
+            <a href="More.html" class="footer-link">
                 Learn more about us →
             </a>
         </div>
@@ -159,10 +160,10 @@
 
             <ul>
                 <li><a href="index.html">Home</a></li>
-                <li><a href="pricing.html">Pricing</a></li>
-                <li><a href="location.html">Location</a></li>
-                <li><a href="social.html">Social</a></li>
-                <li><a href="learn-more.html">Learn More</a></li>
+                <li><a href="Pricing.html">Pricing</a></li>
+                <li><a href="Location.html">Location</a></li>
+                <li><a href="Socials.html">Social</a></li>
+                <li><a href="More.html">Learn More</a></li>
             </ul>
         </div>
 

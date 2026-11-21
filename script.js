@@ -1,56 +1,92 @@
-
-function getLocation1()
-{
-document.getElementById("location").innerHTML = placeA;
-}
-function getLocation2()
-{
-document.getElementById("location").innerHTML = placeB;
-}
-function getLocation3()
-{
-document.getElementById("location").innerHTML = placeC;
-}
-function changeSelf()
-{
-let self = document.getElementById("self");
-self.classList.toggle("newClass1");
-}
-function changeTitle()
-{
-let title = document.getElementById("title");
-title.classList.toggle("newClass2");
+function getLocation1() {
+  document.getElementById("location").innerHTML = placeA;
 }
 
+function getLocation2() {
+  document.getElementById("location").innerHTML = placeB;
+}
 
+function getLocation3() {
+  document.getElementById("location").innerHTML = placeC;
+}
+
+function changeSelf() {
+  const self = document.getElementById("self");
+  self.classList.toggle("newClass1");
+}
+
+function changeTitle() {
+  const title = document.getElementById("title");
+  title.classList.toggle("newClass2");
+}
+
+const mobileNav = document.getElementById("MobileNav");
+const menuButton = document.getElementById("MenuButton");
+const menuIcon = document.getElementById("MenuIcon");
+
+function setMobileNav(isOpen) {
+  if (!mobileNav || !menuButton || !menuIcon) return;
+
+  mobileNav.classList.toggle("open", isOpen);
+  mobileNav.setAttribute("aria-hidden", String(!isOpen));
+  menuButton.setAttribute("aria-expanded", String(isOpen));
+  menuButton.setAttribute("aria-label", isOpen ? "Close navigation menu" : "Open navigation menu");
+  menuIcon.textContent = isOpen ? "close" : "menu";
+}
 
 function MobileNavOpen() {
-let MobileNav = document.getElementById("MobileNav");
-if (MobileNav.classList.contains("open")) {
-MobileNav.classList.remove("open");
-let MenuButton = document.getElementById("MenuButton");
-MenuButton.textContent = "menu";
+  setMobileNav(!mobileNav?.classList.contains("open"));
 }
 
-else {
-MobileNav.classList.toggle("open");
-let MenuButton = document.getElementById("MenuButton");
-MenuButton.textContent = "close";
+if (menuButton) {
+  menuButton.addEventListener("click", MobileNavOpen);
 }
 
-}
+document.querySelectorAll("#MobileNav a").forEach((link) => {
+  link.addEventListener("click", () => setMobileNav(false));
+});
+
+window.addEventListener("resize", () => {
+  if (window.innerWidth > 1100) setMobileNav(false);
+});
 
 let slideIndex = 0;
-showSlides();
+let slideTimer;
 
-function showSlides() {
-  let i;
-  let slides = document.getElementsByClassName("mySlides");
-  for (i = 0; i < slides.length; i++) {
-    slides[i].style.display = "none";
+function showSlides(nextIndex) {
+  const slides = document.getElementsByClassName("mySlides");
+  const dots = document.getElementsByClassName("dot");
+  if (!slides.length) return;
+
+  if (typeof nextIndex === "number") {
+    slideIndex = ((nextIndex % slides.length) + slides.length) % slides.length;
+  } else {
+    slideIndex = (slideIndex + 1) % slides.length;
   }
-  slideIndex++;
-  if (slideIndex > slides.length) {slideIndex = 1}
-  slides[slideIndex-1].style.display = "block";
-  setTimeout(showSlides, 2000); // Change image every 2 seconds
+
+  Array.from(slides).forEach((slide, index) => {
+    slide.style.display = index === slideIndex ? "block" : "none";
+  });
+
+  Array.from(dots).forEach((dot, index) => {
+    dot.classList.toggle("active", index === slideIndex);
+  });
 }
+
+function plusSlides(amount) {
+  showSlides(slideIndex + amount);
+  restartSlideTimer();
+}
+
+function currentSlide(number) {
+  showSlides(number - 1);
+  restartSlideTimer();
+}
+
+function restartSlideTimer() {
+  window.clearInterval(slideTimer);
+  slideTimer = window.setInterval(showSlides, 7000);
+}
+
+showSlides(0);
+restartSlideTimer();
