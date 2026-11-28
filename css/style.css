@@ -422,9 +422,10 @@ position: relative;
 .Reviews {
      position: relative;
     max-width: 3000px;
-    height: 80vh;
+    height: 1050px;
     background-color: #f3eee7;
     padding: 25px;
+    margin-bottom: 100px;
 }
 
 .Reviews h1 {
@@ -615,6 +616,7 @@ position: relative;
   border: solid 2px black;
   border-radius: 10px;
   background-color: #f3e8dc;
+  margin-top: 100px;
 }
 
 /* Hide the images by default */
@@ -1119,6 +1121,8 @@ position: relative;
         animation-duration: .01ms !important;
     }
 }
+
+
 /* Instagram Feed */
 
 .instagram-section {
@@ -1126,6 +1130,10 @@ position: relative;
     padding: 90px 6%;
     text-align: center;
     color: #171719;
+    position: relative;
+    max-width: 3000px;
+    height: 80vh;
+    margin-top: 200px;
 }
 
 .instagram-subtitle {
@@ -1234,5 +1242,112 @@ position: relative;
     .instagram-post img,
     .instagram-overlay {
         transition: none;
+    }
+}
+
+/* Instagram Profile */
+
+.instagram-profile {
+    max-width: 850px;
+    margin: 0 auto 50px;
+    padding: 35px;
+    text-align: left;
+    background-color: #F3E8DC;
+    border: 1px solid #D8CCC0;
+    border-radius: 12px;
+}
+
+.instagram-profile-header {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.instagram-pfp {
+    width: 130px;
+    height: 130px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 3px solid #8C4F4D;
+    margin: 0;
+}
+
+.instagram-profile-info {
+    flex: 1;
+    margin: 0;
+}
+
+.instagram-profile-info h2 {
+    font-family: "Josefin Sans", sans-serif;
+    font-size: 32px;
+    margin-bottom: 8px;
+}
+
+#ig-username {
+    color: #8C4F4D;
+    font-size: 18px;
+}
+
+.instagram-stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 25px;
+    margin-top: 20px;
+}
+
+.instagram-stats div {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+}
+
+.instagram-stats strong {
+    font-size: 22px;
+}
+
+.instagram-stats span {
+    font-size: 15px;
+    color: #665750;
+}
+
+.instagram-bio {
+    white-space: pre-wrap;
+    font-family: "League Spartan", sans-serif;
+    font-size: 19px;
+    line-height: 1.5;
+    margin-top: 25px;
+}
+
+.instagram-profile .instagram-follow {
+    display: block;
+    text-align: center;
+    margin-top: 25px;
+}
+
+@media (max-width: 600px) {
+
+    .instagram-profile {
+        padding: 20px;
+    }
+
+    .instagram-pfp {
+        width: 85px;
+        height: 85px;
+    }
+
+    .instagram-profile-header {
+        gap: 15px;
+    }
+
+    .instagram-profile-info h2 {
+        font-size: 24px;
+    }
+
+    .instagram-stats {
+        gap: 12px;
+    }
+
+    .instagram-stats strong {
+        font-size: 18px;
     }
 }
