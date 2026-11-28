@@ -1,0 +1,94 @@
+name: Update Instagram Feed
+
+on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+  push:
+    branches: ["main"]
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      - name: Checkout website
+        uses: actions/checkout@v6
+
+      - name: Retrieve Instagram posts
+        env:
+          INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
+        run: |
+          python3 - <<'PY'
+          import os
+          import json
+          import urllib.request
+          import urllib.parse
+
+          token = os.environ["INSTAGRAM_ACCESS_TOKEN"]
+
+          def request(path, params):
+              url = "https://graph.facebook.com/v27.0/" + path
+              url += "?" + urllib.parse.urlencode(params)
+
+              req = urllib.request.Request(
+                  url,
+                  headers={"Authorization": f"Bearer {token}"}
+              )
+
+              with urllib.request.urlopen(req, timeout=30) as response:
+                  return json.load(response)
+
+          accounts = request(
+              "me/assigned_instagram_accounts",
+              {"fields": "id,username"}
+          )
+
+          account = next(
+              a for a in accounts["data"]
+              if a["username"] == "studio.sheen.ut"
+          )
+
+          posts = request(
+              account["id"] + "/media",
+              {
+                  "fields": "id,caption,media_type,media_url,thumbnail_url,permalink,timestamp",
+                  "limit": 12
+              }
+          )["data"]
+
+          posts.sort(
+              key=lambda post: post["timestamp"],
+              reverse=True
+          )
+
+          with open("instagram.json", "w", encoding="utf-8") as file:
+              json.dump(posts, file, indent=2)
+
+          print("Successfully retrieved", len(posts), "Instagram posts!")
+          PY
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload website
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: "."
+
+      - name: Deploy website
+        id: deployment
+        uses: actions/deploy-pages@v4
