@@ -15,7 +15,7 @@ async function loadInstagramFeed() {
         const posts = await response.json();
 
         // Number of posts to display
-        const postCount = 6;
+        const postCount = Number(feed.dataset.count) || 6;
 
         feed.replaceChildren();
 
