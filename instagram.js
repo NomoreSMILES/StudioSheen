@@ -1,0 +1,69 @@
+async function loadInstagramFeed() {
+    const feed = document.getElementById("instagram-feed");
+
+    if (!feed) return;
+
+    try {
+        const response = await fetch("./instagram.json", {
+            cache: "no-store"
+        });
+
+        if (!response.ok) {
+            throw new Error(`HTTP ${response.status}`);
+        }
+
+        const posts = await response.json();
+
+        // Number of posts to display
+        const postCount = 6;
+
+        feed.replaceChildren();
+
+        let displayed = 0;
+
+        for (const post of posts) {
+            if (displayed >= postCount) break;
+
+            const imageUrl = post.media_type === "VIDEO"
+                ? post.thumbnail_url
+                : post.media_url;
+
+            if (!imageUrl || !post.permalink) continue;
+
+            const card = document.createElement("a");
+            card.className = "instagram-post";
+            card.href = post.permalink;
+            card.target = "_blank";
+            card.rel = "noopener noreferrer";
+            card.setAttribute("aria-label", "View Instagram post");
+
+            const image = document.createElement("img");
+            image.src = imageUrl;
+            image.alt = post.caption
+                ? post.caption.slice(0, 150)
+                : "Studio Sheen Instagram post";
+            image.loading = "lazy";
+
+            const overlay = document.createElement("div");
+            overlay.className = "instagram-overlay";
+            overlay.textContent = "View on Instagram ↗";
+
+            card.append(image, overlay);
+            feed.appendChild(card);
+
+            displayed++;
+        }
+
+        if (displayed === 0) {
+            feed.textContent = "Visit Instagram to see our latest posts.";
+        }
+
+    } catch (error) {
+        console.error("Instagram feed error:", error);
+
+        feed.textContent =
+            "Unable to load posts. Visit our Instagram for the latest updates.";
+    }
+}
+
+loadInstagramFeed();
