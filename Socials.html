@@ -3,9 +3,166 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Socials | Studio Sheen</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" href="Images/StudioSheenLogoEditedWhite.ico">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:ital,wght@0,100..700;1,100..700&family=League+Spartan:wght@100..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" />
+<script src="script.js" defer></script>
+
 </head>
 <body>
-    
+    <nav>
+        <img src="Images/StudioSheenLogoEditedWhite.png" alt="Studio Sheen" class="logo">
+        
+        <ul class="NavList">
+            <li> <a href="index.html" class="league-spartan">Home</a> <div class="HoverBorder"></div></li>
+            <li> <a href="Pricing.html" class="league-spartan">Pricing </a><div class="HoverBorder"></div></li>
+            <li><a href="Location.html" class="league-spartan">Location </a><div class="HoverBorder"></div></li>
+            <li> <a href="Socials.html" class="league-spartan">Social</a><div class="HoverBorder"></div></li>
+            <li> <a href="More.html" class="league-spartan">Learn More </a><div class="HoverBorder"></div></li>
+            
+        </ul>
+        <button class="menu-button" type="button" id="MenuButton" aria-controls="MobileNav" aria-expanded="false" aria-label="Open navigation menu">
+            <span class="material-symbols-outlined menuIcon" id="MenuIcon" aria-hidden="true">menu</span>
+        </button>
+    </nav>
+    <div class="MobileNav" id="MobileNav" aria-hidden="true">
+        <ul class="NavList">
+            <li> <a href="index.html" class="league-spartan">Home</a> <div class="HoverBorder"></div></li>
+            <li> <a href="Pricing.html" class="league-spartan">Pricing </a><div class="HoverBorder"></div></li>
+            <li><a href="Location.html" class="league-spartan">Location </a><div class="HoverBorder"></div></li>
+            <li> <a href="Socials.html" class="league-spartan">Social</a><div class="HoverBorder"></div></li>
+            <li> <a href="More.html" class="league-spartan">Learn More </a><div class="HoverBorder"></div></li>
+        </ul>
+         </div>
+        <section class="instagram-section">
+            <div class="instagram-profile">
+
+    <div class="instagram-profile-header">
+
+        <img id="ig-pfp"
+             src="Images/StudioSheenLogoEditedWhite.png"
+             alt="Studio Sheen"
+             class="instagram-pfp">
+
+        <div class="instagram-profile-info">
+
+            <h2 id="ig-name">Studio Sheen</h2>
+
+            <p id="ig-username">@studio.sheen.ut</p>
+
+            <div class="instagram-stats">
+                <div>
+                    <strong id="ig-posts">—</strong>
+                    <span>Posts</span>
+                </div>
+
+                <div>
+                    <strong id="ig-followers">—</strong>
+                    <span>Followers</span>
+                </div>
+
+                <div>
+                    <strong id="ig-following">—</strong>
+                    <span>Following</span>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <p id="ig-bio" class="instagram-bio"></p>
+
+    <a href="https://www.instagram.com/studio.sheen.ut/"
+       target="_blank"
+       rel="noopener noreferrer"
+       class="instagram-follow">
+        Follow on Instagram →
+    </a>
+
+</div>
+    <p class="instagram-subtitle">FOLLOW ALONG</p>
+
+    <h2>Fresh From Instagram</h2>
+
+    <p class="instagram-description">
+        Hair transformations, inspiration, and everything Studio Sheen.
+    </p>
+
+    <div id="instagram-feed" class="instagram-grid" data-count="12">
+        <p>Loading Instagram posts...</p>
+    </div>
+
+    <a href="https://www.instagram.com/studio.sheen.ut/"
+       target="_blank"
+       rel="noopener noreferrer"
+       class="instagram-follow">
+        Follow @studio.sheen.ut →
+    </a>
+</section>
+   
+
+    <footer class="site-footer">
+
+    <div class="footer-container">
+
+        <!-- About -->
+        <div class="footer-column">
+            <h3>About us</h3>
+
+            <p>
+                Studio Sheen is dedicated to helping you
+                look and feel your best.
+            </p>
+
+            <a href="More.html" class="footer-link">
+                Learn more about us →
+            </a>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="footer-column">
+            <h3>Quick Links</h3>
+
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="Pricing.html">Pricing</a></li>
+                <li><a href="Location.html">Location</a></li>
+                <li><a href="Socials.html">Social</a></li>
+                <li><a href="More.html">Learn More</a></li>
+            </ul>
+        </div>
+
+        <!-- Contact -->
+        <div class="footer-column ">
+            <h3>Contact</h3>
+
+            <p>
+                Email:
+                <a href="mailto:SheenaHend@gmail.com">
+                    SheenaHend@gmail.com
+                </a>
+            </p>
+
+            <p>
+                <a href="https://maps.app.goo.gl/gLrRjus5Nmp8ETQz9">View Location →</a>
+            </p>
+
+            <div class="footer-socials">
+                <a href="https://instagram.com/" target="_blank"
+                   rel="noopener noreferrer">Instagram</a>
+            </div>
+        </div>
+    </div>
+    <!-- Copyright -->
+    <div class="footer-bottom ">
+        <p class="">© 2026 Studio Sheen. All rights reserved.</p>
+    </div>
+</footer>
+
 </body>
 </html>

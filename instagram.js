@@ -67,3 +67,48 @@ async function loadInstagramFeed() {
 }
 
 loadInstagramFeed();
+
+async function loadInstagramProfile() {
+
+    if (!document.getElementById("ig-name")) return;
+
+    try {
+        const response = await fetch("./instagram-profile.json", {
+            cache: "no-store"
+        });
+
+        if (!response.ok) {
+            throw new Error(`HTTP ${response.status}`);
+        }
+
+        const profile = await response.json();
+
+        if (profile.profile_picture_url) {
+            document.getElementById("ig-pfp").src =
+                profile.profile_picture_url;
+        }
+
+        document.getElementById("ig-name").textContent =
+            profile.name || profile.username;
+
+        document.getElementById("ig-username").textContent =
+            "@" + profile.username;
+
+        document.getElementById("ig-bio").textContent =
+            profile.biography || "";
+
+        document.getElementById("ig-posts").textContent =
+            profile.media_count?.toLocaleString() ?? "—";
+
+        document.getElementById("ig-followers").textContent =
+            profile.followers_count?.toLocaleString() ?? "—";
+
+        document.getElementById("ig-following").textContent =
+            profile.follows_count?.toLocaleString() ?? "—";
+
+    } catch (error) {
+        console.error("Instagram profile error:", error);
+    }
+}
+
+loadInstagramProfile();
