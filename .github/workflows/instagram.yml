@@ -53,11 +53,32 @@ jobs:
               {"fields": "id,username"}
           )
 
-          account = next(
+                    account = next(
               a for a in accounts["data"]
               if a["username"] == "studio.sheen.ut"
           )
 
+          # Retrieve Instagram profile
+          profile = request(
+              account["id"],
+              {
+                  "fields": "id,username,name,biography,profile_picture_url,followers_count,follows_count,media_count"
+              }
+          )
+
+          with open("instagram-profile.json", "w", encoding="utf-8") as file:
+              json.dump(profile, file, indent=2)
+
+          print("Instagram profile retrieved successfully!")
+
+          # Retrieve Instagram posts
+          posts = request(
+              account["id"] + "/media",
+              {
+                  "fields": "id,caption,media_type,media_url,thumbnail_url,permalink,timestamp",
+                  "limit": 12
+              }
+          )["data"]
           posts = request(
               account["id"] + "/media",
               {
