@@ -15,7 +15,11 @@ async function loadInstagramFeed() {
         const posts = await response.json();
 
         // Number of posts to display
-        const postCount = Number(feed.dataset.count) || 6;
+        const isMobile = window.matchMedia("(max-width: 600px)").matches;
+
+const postCount = isMobile
+    ? Number(feed.dataset.mobileCount || feed.dataset.count) || 6
+    : Number(feed.dataset.count) || 6;
 
         feed.replaceChildren();
 
@@ -112,3 +116,6 @@ async function loadInstagramProfile() {
 }
 
 loadInstagramProfile();
+
+window.matchMedia("(max-width: 600px)")
+    .addEventListener("change", loadInstagramFeed);
