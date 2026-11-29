@@ -697,6 +697,19 @@ position: relative;
 }
 
 
+.GoogleMaps {
+    height: 1000px;
+    width: 80%;
+   position: relative;
+   left: 50%;
+   top: 55%;
+   transform: translate(-50%);
+    padding: 20px;
+    border: #171719 solid 2px;
+    border-radius: 10px;
+    background-color: #D8CCC0;
+}
+
 /* Responsive Styles */
 @media (max-width: 1100px) {
     body {
@@ -1133,7 +1146,6 @@ position: relative;
     position: relative;
     max-width: 3000px;
     height: 80vh;
-    margin-top: 200px;
 }
 
 .instagram-subtitle {
