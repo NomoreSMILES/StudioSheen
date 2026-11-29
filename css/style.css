@@ -710,6 +710,21 @@ position: relative;
     background-color: #D8CCC0;
 }
 
+.pricing-videos {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 30px;
+    padding: 40px 5%;
+}
+
+.pricing-video {
+    width: 100%;
+    max-width: 400px;
+    border-radius: 12px;
+    margin: 0;
+}
+
 /* Responsive Styles */
 @media (max-width: 1100px) {
     body {
@@ -1148,6 +1163,16 @@ position: relative;
     height: 80vh;
 }
 
+.instagram-section1 {
+    background-color: #F3EEE7;
+    padding: 90px 6%;
+    text-align: center;
+    color: #171719;
+    position: relative;
+    max-width: 3000px;
+    height: 2200px;
+}
+
 .instagram-subtitle {
     font-family: "League Spartan", sans-serif;
     letter-spacing: 4px;
@@ -1362,4 +1387,480 @@ position: relative;
     .instagram-stats strong {
         font-size: 18px;
     }
+}
+/* =====================================
+   STUDIO SHEEN - ABOUT PAGE
+===================================== */
+
+.about-page {
+    --cream: #F3EEE7;
+    --warm-cream: #F3E8DC;
+    --maroon: #8C4F4D;
+    --dark-maroon: #693B39;
+    --dark: #171719;
+
+    background-color: var(--cream);
+    color: var(--dark);
+}
+
+.about-page h1,
+.about-page h2,
+.about-page h3 {
+    font-family: "Josefin Sans", sans-serif;
+    font-weight: 300;
+}
+
+.about-page h1 {
+    font-size: clamp(45px, 6vw, 85px);
+    line-height: 1.1;
+    margin-bottom: 25px;
+}
+
+.about-page h2 {
+    font-size: clamp(32px, 4vw, 60px);
+    line-height: 1.2;
+    margin-bottom: 20px;
+}
+
+.about-page p,
+.about-page li {
+    font-family: "League Spartan", sans-serif;
+    font-size: 20px;
+    line-height: 1.6;
+}
+
+.about-page .about-eyebrow {
+    color: var(--maroon);
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 4px;
+    margin-bottom: 20px;
+}
+
+.about-line {
+    width: 80px;
+    height: 2px;
+    background-color: var(--maroon);
+    margin: 25px 0;
+}
+
+.about-description {
+    max-width: 650px;
+    margin: 0 auto 45px;
+    color: #665750;
+}
+
+
+/* Shared Links and Buttons */
+
+.about-button {
+    display: inline-block;
+    background-color: var(--maroon);
+    color: var(--cream);
+    padding: 18px 30px;
+    border-radius: 4px;
+    font-family: "Josefin Sans", sans-serif;
+    font-size: 17px;
+    margin-top: 25px;
+    text-decoration: none;
+    transition: background-color 0.3s,
+                transform 0.3s;
+}
+
+.about-button:hover {
+    background-color: var(--dark-maroon);
+    transform: translateY(-3px);
+}
+
+.about-button-outline {
+    display: inline-block;
+    padding: 17px 30px;
+    border: 1px solid var(--cream);
+    color: var(--cream);
+    border-radius: 4px;
+    font-family: "Josefin Sans", sans-serif;
+    font-size: 17px;
+    transition: 0.3s;
+}
+
+.about-button-outline:hover {
+    background-color: var(--cream);
+    color: var(--maroon);
+}
+
+
+/* =====================================
+   MEET SHEENA
+===================================== */
+
+.about-intro {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 70px;
+    max-width: 1400px;
+    padding: 100px 6%;
+    margin: 0 auto;
+}
+
+.about-portrait {
+    width: 100%;
+    position: relative;
+    margin: 0;
+}
+
+.about-portrait img {
+    display: block;
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    border-radius: 4px;
+    z-index: 1;
+}
+
+.about-portrait::before {
+    content: "";
+    position: absolute;
+    top: 20px;
+    left: -20px;
+    width: 100%;
+    height: 100%;
+    border: 2px solid var(--maroon);
+    border-radius: 4px;
+    pointer-events: none;
+}
+
+.about-intro-text {
+    margin: 0;
+}
+
+.about-intro-text p {
+    margin-bottom: 20px;
+}
+
+
+/* =====================================
+   STUDIO SHEEN EXPERIENCE
+===================================== */
+
+.about-experience {
+    background-color: var(--warm-cream);
+    padding: 90px 6%;
+    text-align: center;
+}
+
+.about-values {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    max-width: 1200px;
+    gap: 25px;
+    margin: 0 auto;
+}
+
+.about-value {
+    width: 100%;
+    height: 100%;
+    padding: 40px 25px;
+    background-color: var(--cream);
+    border: 1px solid #D8CCC0;
+    border-radius: 6px;
+    transition: transform 0.3s,
+                box-shadow 0.3s;
+}
+
+.about-value:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 10px 25px #17171910;
+}
+
+.about-value .material-symbols-outlined {
+    font-size: 48px;
+    color: var(--maroon);
+    display: block;
+    margin-bottom: 25px;
+}
+
+.about-value h3 {
+    font-size: 28px;
+    margin-bottom: 15px;
+}
+
+.about-value p {
+    font-size: 18px;
+    color: #665750;
+}
+
+
+/* =====================================
+   PROFESSIONAL EXPERIENCE
+===================================== */
+
+.about-professional {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    max-width: 1400px;
+    gap: 70px;
+    padding: 100px 6%;
+    margin: 0 auto;
+}
+
+.about-professional-text {
+    margin: 0;
+}
+
+.about-professional-text p {
+    margin-bottom: 20px;
+}
+
+.about-professional > img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    border-radius: 4px;
+}
+
+.about-specialties {
+    list-style: none;
+    padding: 0;
+    margin: 25px 0;
+}
+
+.about-specialties li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 15px 0;
+}
+
+.about-specialties .material-symbols-outlined {
+    color: var(--maroon);
+    margin: 0;
+    font-size: 24px;
+}
+
+
+/* =====================================
+   SALON GALLERY
+===================================== */
+
+.about-gallery-section {
+    background-color: var(--warm-cream);
+    padding: 90px 6%;
+    text-align: center;
+}
+
+.about-gallery {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    max-width: 1200px;
+    margin: 0 auto 20px;
+}
+
+.about-gallery img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: 5px;
+}
+
+
+/* =====================================
+   FREQUENTLY ASKED QUESTIONS
+===================================== */
+
+.about-faq-section {
+    padding: 90px 6%;
+    text-align: center;
+}
+
+.about-faq-list {
+    max-width: 900px;
+    margin: 0 auto;
+    text-align: left;
+}
+
+.about-faq {
+    border-bottom: 1px solid #D8CCC0;
+    margin: 0;
+}
+
+.about-faq summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 25px 5px;
+    cursor: pointer;
+    list-style: none;
+    font-family: "Josefin Sans", sans-serif;
+    font-size: 22px;
+    font-weight: 400;
+    transition: color 0.3s;
+}
+
+.about-faq summary::-webkit-details-marker {
+    display: none;
+}
+
+.about-faq summary::after {
+    content: "+";
+    font-size: 30px;
+    font-weight: 300;
+    color: var(--maroon);
+}
+
+.about-faq[open] summary::after {
+    content: "−";
+}
+
+.about-faq summary:hover {
+    color: var(--maroon);
+}
+
+.about-faq p {
+    padding: 0 30px 25px 5px;
+    font-size: 19px;
+    color: #665750;
+}
+
+.about-faq a {
+    color: var(--maroon);
+    text-decoration: underline;
+}
+
+
+/* =====================================
+   CALL TO ACTION
+===================================== */
+
+.about-cta {
+    background-color: var(--maroon);
+    color: var(--cream);
+    text-align: center;
+    padding: 100px 6%;
+}
+
+.about-cta > p:first-child {
+    font-size: 14px;
+    letter-spacing: 4px;
+    margin-bottom: 25px;
+}
+
+.about-cta h2 {
+    color: var(--cream);
+    max-width: 800px;
+    margin: 0 auto 20px;
+}
+
+.about-cta-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 30px;
+}
+
+.about-cta-links a {
+    margin: 0;
+}
+
+.about-cta .about-button {
+    background-color: var(--cream);
+    color: var(--maroon);
+}
+
+.about-cta .about-button:hover {
+    background-color: #E3D8CC;
+}
+
+
+/* =====================================
+   RESPONSIVE DESIGN
+===================================== */
+
+@media (max-width: 900px) {
+
+    .about-intro,
+    .about-professional {
+        grid-template-columns: 1fr;
+        gap: 40px;
+        padding: 60px 7%;
+    }
+
+    .about-portrait,
+    .about-professional > img {
+        max-width: 500px;
+        margin: 0 auto;
+    }
+
+    .about-values {
+        grid-template-columns: 1fr;
+        max-width: 550px;
+    }
+
+    .about-intro-text,
+    .about-professional-text {
+        text-align: center;
+    }
+
+    .about-line {
+        margin: 25px auto;
+    }
+
+    .about-specialties {
+        width: fit-content;
+        margin: 25px auto;
+        text-align: left;
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .about-intro,
+    .about-professional,
+    .about-experience,
+    .about-gallery-section,
+    .about-faq-section,
+    .about-cta {
+        padding: 50px 6%;
+    }
+
+    .about-portrait::before {
+        top: 10px;
+        left: -10px;
+    }
+
+    .about-page p {
+        font-size: 18px;
+    }
+
+    .about-gallery {
+        gap: 10px;
+    }
+
+    .about-faq summary {
+        font-size: 18px;
+    }
+
+    .about-cta-links {
+        flex-direction: column;
+        max-width: 300px;
+        margin: 30px auto 0;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .about-page * {
+        transition: none;
+    }
+
 }
