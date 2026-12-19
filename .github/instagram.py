@@ -14,6 +14,10 @@ class FeedUnavailable(Exception):
     pass
 
 
+class AccessBlocked(FeedUnavailable):
+    pass
+
+
 def request(host, path, **params):
     url = f"https://graph.{host}.com/{VERSION}/{path}?" + urllib.parse.urlencode(params)
     token = os.environ["INSTAGRAM_ACCESS_TOKEN"].strip()
@@ -29,7 +33,10 @@ def request(host, path, **params):
         code, sub = error.get("code"), error.get("error_subcode")
         hint = ""
         if str(sub) == "5258005":
-            hint = " Check Meta developer account and app access restrictions."
+            raise AccessBlocked(
+                f"Meta {code}/{sub}. Check the app owner's Meta developer dashboard "
+                "for account confirmation or access restrictions."
+            ) from None
         elif str(code) == "190":
             hint = " Check or renew INSTAGRAM_ACCESS_TOKEN."
         raise FeedUnavailable(
@@ -57,6 +64,8 @@ def discover():
     ]:
         try:
             result = request("facebook", path, fields=fields)
+        except AccessBlocked:
+            raise
         except FeedUnavailable as exc:
             failures.append(str(exc))
             continue
