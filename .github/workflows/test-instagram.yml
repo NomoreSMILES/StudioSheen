@@ -44,18 +44,43 @@ jobs:
                   print("HTTP status:", e.code)
                   print("Meta error code:", error.get("code"))
                   print("Error subcode:", error.get("error_subcode"))
+                  print("Meta error message:", error.get("message"))
+                  print("Meta error type:", error.get("type"))
                   raise SystemExit(1)
 
-          accounts = request(
-              "me/assigned_instagram_accounts",
-              {"fields": "id,username"}
-          )
+          account = None
+          try:
+              pages = request(
+                  "me/accounts",
+                  {"fields": "id,name,instagram_business_account{id,username}"}
+              )
+              account = next(
+                  (
+                      page["instagram_business_account"]
+                      for page in pages.get("data", [])
+                      if page.get("instagram_business_account", {}).get("username")
+                      == "studio.sheen.ut"
+                  ),
+                  None
+              )
+          except SystemExit:
+              pass
 
-          account = next(
-              (a for a in accounts["data"]
-               if a["username"] == "studio.sheen.ut"),
-              None
-          )
+          if account is None:
+              try:
+                  accounts = request(
+                      "me/assigned_instagram_accounts",
+                      {"fields": "id,username"}
+                  )
+                  account = next(
+                      (
+                          item for item in accounts.get("data", [])
+                          if item.get("username") == "studio.sheen.ut"
+                      ),
+                      None
+                  )
+              except SystemExit:
+                  pass
 
           if not account:
               raise SystemExit("Studio Sheen account not found")

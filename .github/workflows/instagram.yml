@@ -33,8 +33,12 @@ jobs:
           import json
           import urllib.request
           import urllib.parse
+          import urllib.error
 
           token = os.environ["INSTAGRAM_ACCESS_TOKEN"]
+
+          if not token:
+              raise SystemExit("Missing INSTAGRAM_ACCESS_TOKEN secret")
 
           def request(path, params):
               url = "https://graph.facebook.com/v27.0/" + path
@@ -45,18 +49,72 @@ jobs:
                   headers={"Authorization": f"Bearer {token}"}
               )
 
-              with urllib.request.urlopen(req, timeout=30) as response:
-                  return json.load(response)
+              try:
+                  with urllib.request.urlopen(req, timeout=30) as response:
+                      return json.load(response)
+              except urllib.error.HTTPError as error:
+                  body = error.read().decode("utf-8", "replace")
+                  print(f"Meta Graph API HTTP {error.code}: {body}", flush=True)
+                  raise
 
-          accounts = request(
-              "me/assigned_instagram_accounts",
-              {"fields": "id,username"}
-          )
+          # Facebook Login tokens are commonly associated with Facebook Pages.
+          # Discover the Instagram Business Account attached to each Page.
+          account = None
 
-          account = next(
-              a for a in accounts["data"]
-              if a["username"] == "studio.sheen.ut"
-          )
+          try:
+              pages = request(
+                  "me/accounts",
+                  {"fields": "id,name,instagram_business_account{id,username}"}
+              )
+              account = next(
+                  (
+                      page["instagram_business_account"]
+                      for page in pages.get("data", [])
+                      if page.get("instagram_business_account", {}).get("username")
+                      == "studio.sheen.ut"
+                  ),
+                  None
+              )
+          except urllib.error.HTTPError:
+              pass
+
+          # Retain the assigned-account API as a fallback for compatible tokens.
+          if account is None:
+              try:
+                  accounts = request(
+                      "me/assigned_instagram_accounts",
+                      {"fields": "id,username"}
+                  )
+                  account = next(
+                      (
+                          item for item in accounts.get("data", [])
+                          if item.get("username") == "studio.sheen.ut"
+                      ),
+                      None
+                  )
+              except urllib.error.HTTPError:
+                  pass
+
+          # Instagram Login tokens can expose the account directly from /me.
+          if account is None:
+              try:
+                  profile = request(
+                      "me",
+                      {"fields": "id,user_id,username"}
+                  )
+                  username = profile.get("username")
+                  account_id = profile.get("id") or profile.get("user_id")
+                  if username == "studio.sheen.ut" and account_id:
+                      account = {"id": account_id, "username": username}
+              except urllib.error.HTTPError:
+                  pass
+
+          if account is None:
+              raise SystemExit(
+                  "Studio Sheen Instagram account was not found. "
+                  "Check that the token has access to the Facebook Page "
+                  "and linked Instagram Professional account."
+              )
 
           # Retrieve Instagram profile
           profile = request(
