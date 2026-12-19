@@ -55,6 +55,13 @@ jobs:
               except urllib.error.HTTPError as error:
                   body = error.read().decode("utf-8", "replace")
                   print(f"Meta Graph API HTTP {error.code}: {body}", flush=True)
+                  if '"error_subcode":5258005' in body:
+                      raise SystemExit(
+                          "Meta API access is blocked for this app/token "
+                          "(error subcode 5258005). Verify the Meta app mode, "
+                          "app review permissions, linked Instagram account, "
+                          "and Instagram Access Token/long-lived token."
+                      )
                   raise
 
           # Facebook Login tokens are commonly associated with Facebook Pages.

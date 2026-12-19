@@ -40,12 +40,19 @@ jobs:
                   with urllib.request.urlopen(req, timeout=30) as response:
                       return json.load(response)
               except urllib.error.HTTPError as e:
-                  error = json.loads(e.read()).get("error", {})
+                  body = e.read()
+                  error = json.loads(body).get("error", {})
                   print("HTTP status:", e.code)
                   print("Meta error code:", error.get("code"))
                   print("Error subcode:", error.get("error_subcode"))
                   print("Meta error message:", error.get("message"))
                   print("Meta error type:", error.get("type"))
+                  if error.get("error_subcode") == 5258005:
+                      raise SystemExit(
+                          "Meta API access is blocked for this app/token "
+                          "(error subcode 5258005). Verify app mode, app review "
+                          "permissions, linked account access, and token validity."
+                      )
                   raise SystemExit(1)
 
           account = None
