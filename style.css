@@ -1244,3 +1244,25 @@ position: relative;
         transition: none;
     }
 }
+
+/* Social profile */
+.instagram-section { height: auto; margin-top: 0; padding: 64px 6% 80px; }
+.instagram-profile { max-width: 1100px; margin: 0 auto 48px; text-align: left; }
+.instagram-profile-header { display: flex; align-items: center; gap: 28px; }
+.instagram-pfp { width: 120px; height: 120px; flex: 0 0 120px; object-fit: cover; border-radius: 50%; margin: 0; }
+.instagram-profile-info { margin: 0; }
+.instagram-profile-info h2 { font-family: "Josefin Sans", sans-serif; font-size: 28px; margin: 0 0 6px; }
+#ig-username { color: #8C4F4D; margin: 0 0 16px; }
+.instagram-stats { display: flex; gap: 24px; margin: 0; }
+.instagram-stats div { margin: 0; }
+.instagram-stats strong, .instagram-stats span { display: block; margin: 0; }
+.instagram-bio { max-width: 700px; white-space: pre-line; line-height: 1.6; margin: 22px 0 20px; }
+.instagram-profile .instagram-follow { margin: 0 10px 10px 0; }
+@media (max-width: 600px) {
+    .instagram-section { padding: 40px 4% 60px; }
+    .instagram-profile { margin-bottom: 32px; }
+    .instagram-profile-header { gap: 18px; }
+    .instagram-pfp { width: 80px; height: 80px; flex-basis: 80px; }
+    .instagram-profile-info h2 { font-size: 22px; }
+    .instagram-stats { gap: 14px; }
+}
