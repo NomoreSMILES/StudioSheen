@@ -391,7 +391,7 @@ Button {
 .AboutSheena {
  position: relative;
     max-width: 3000px;
-    height: 650px;
+    height: 850px;
     background-color: #171719;
     padding: 25px;
     display: flex;
@@ -400,9 +400,10 @@ Button {
 
 .Sheena {
 width: 25%;
-height: 500px;
+height: 800px;
 border-radius: 100%;
 position: relative;
+
 }
 
 .SheenaText {
@@ -422,12 +423,17 @@ position: relative;
 .Reviews {
      position: relative;
     max-width: 3000px;
-    height: 1050px;
+    height: 80vh;
     background-color: #f3eee7;
     padding: 25px;
-    margin-bottom: 100px;
 }
-
+.MoreButton {
+    position: relative;
+}
+.MoreButton a {
+    text-decoration: none;
+    color: #E3D8CC;
+}
 .Reviews h1 {
     position: absolute;
     left: 50%;
@@ -616,7 +622,6 @@ position: relative;
   border: solid 2px black;
   border-radius: 10px;
   background-color: #f3e8dc;
-  margin-top: 100px;
 }
 
 /* Hide the images by default */
@@ -697,34 +702,6 @@ position: relative;
 }
 
 
-.GoogleMaps {
-    height: 1000px;
-    width: 80%;
-   position: relative;
-   left: 50%;
-   top: 55%;
-   transform: translate(-50%);
-    padding: 20px;
-    border: #171719 solid 2px;
-    border-radius: 10px;
-    background-color: #D8CCC0;
-}
-
-.pricing-videos {
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 30px;
-    padding: 40px 5%;
-}
-
-.pricing-video {
-    width: 100%;
-    max-width: 400px;
-    border-radius: 12px;
-    margin: 0;
-}
-
 /* Responsive Styles */
 @media (max-width: 1100px) {
     body {
@@ -738,6 +715,14 @@ position: relative;
     nav > .NavList {
         display: none;
     }
+
+    
+.Sheena {
+width: 25%;
+height: 800px;
+position: relative;
+
+}
 
     .logo {
         width: 68px;
@@ -907,7 +892,7 @@ position: relative;
 
     .Sheena {
         width: min(300px, 76vw);
-        height: auto;
+        height: 600px;
         aspect-ratio: 1;
         object-fit: cover;
     }
@@ -1149,718 +1134,140 @@ position: relative;
         animation-duration: .01ms !important;
     }
 }
-
-
-/* Instagram Feed */
-
-.instagram-section {
-    background-color: #F3EEE7;
-    padding: 90px 6%;
-    text-align: center;
-    color: #171719;
-    position: relative;
-    max-width: 3000px;
-    height: 80vh;
-}
-
-.instagram-section1 {
-    background-color: #F3EEE7;
-    padding: 90px 6%;
-    text-align: center;
-    color: #171719;
-    position: relative;
-    max-width: 3000px;
-    height: 2200px;
-}
-
-.instagram-subtitle {
-    font-family: "League Spartan", sans-serif;
-    letter-spacing: 4px;
-    color: #8C4F4D;
-    font-size: 16px;
-    margin-bottom: 15px;
-}
-
-.instagram-section h2 {
-    font-family: "Josefin Sans", sans-serif;
-    font-size: clamp(32px, 5vw, 65px);
-    font-weight: 300;
-    margin-bottom: 15px;
-}
-
-.instagram-description {
-    font-family: "League Spartan", sans-serif;
-    font-size: 20px;
-    line-height: 1.5;
-    margin-bottom: 35px;
-}
-
-.instagram-grid {
+/* About Studio Sheen */
+.AboutSheena {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 14px;
-    max-width: 1100px;
-    margin: 0 auto;
-}
-
-.instagram-post {
-    position: relative;
-    display: block;
-    width: 100%;
-    aspect-ratio: 1 / 1;
-    overflow: hidden;
-    background-color: #E3D8CC;
-    border-radius: 4px;
-    margin: 0;
-}
-
-.instagram-post img {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transition: transform 0.4s ease;
-}
-
-.instagram-post:hover img {
-    transform: scale(1.06);
-}
-
-.instagram-overlay {
-    position: absolute;
-    inset: 0;
-    display: flex;
-    align-items: center;
+    grid-template-columns: minmax(240px, 420px) minmax(0, 650px);
+    grid-template-rows: auto auto auto;
     justify-content: center;
-    background-color: rgba(0, 0, 0, 0.45);
-    color: white;
-    opacity: 0;
-    transition: opacity 0.3s ease;
-}
-
-.instagram-post:hover .instagram-overlay,
-.instagram-post:focus-visible .instagram-overlay {
-    opacity: 1;
-}
-
-.instagram-follow {
-    display: inline-block;
-    margin-top: 35px;
-    padding: 18px 30px;
-    background-color: #8C4F4D;
-    color: #F3EEE7;
-    font-family: "Josefin Sans", sans-serif;
-    border-radius: 4px;
-    transition: background-color 0.3s ease;
-}
-
-.instagram-follow:hover {
-    background-color: #693B39;
-}
-
-.instagram-grid > p {
-    grid-column: 1 / -1;
-}
-
-/* Mobile Instagram Feed */
-
-@media (max-width: 600px) {
-    .instagram-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 8px;
-    }
-
-    .instagram-section {
-        padding: 50px 4%;
-    }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .instagram-post img,
-    .instagram-overlay {
-        transition: none;
-    }
-}
-
-/* Instagram Profile */
-
-.instagram-profile {
-    max-width: 850px;
-    margin: 0 auto 50px;
-    padding: 35px;
-    text-align: left;
-    background-color: #F3E8DC;
-    border: 1px solid #D8CCC0;
-    border-radius: 12px;
-}
-
-.instagram-profile-header {
-    display: flex;
     align-items: center;
-    gap: 30px;
+    column-gap: clamp(40px, 6vw, 112px);
+    row-gap: 24px;
+    max-width: none;
+    height: auto;
+    min-height: 0;
+    padding: clamp(64px, 8vw, 120px) clamp(24px, 6vw, 96px);
+    box-sizing: border-box;
 }
-
-.instagram-pfp {
-    width: 130px;
-    height: 130px;
-    object-fit: cover;
-    border-radius: 50%;
-    border: 3px solid #8C4F4D;
-    margin: 0;
-}
-
-.instagram-profile-info {
-    flex: 1;
-    margin: 0;
-}
-
-.instagram-profile-info h2 {
-    font-family: "Josefin Sans", sans-serif;
-    font-size: 32px;
-    margin-bottom: 8px;
-}
-
-#ig-username {
-    color: #8C4F4D;
-    font-size: 18px;
-}
-
-.instagram-stats {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 25px;
-    margin-top: 20px;
-}
-
-.instagram-stats div {
-    display: flex;
-    flex-direction: column;
-    margin: 0;
-}
-
-.instagram-stats strong {
-    font-size: 22px;
-}
-
-.instagram-stats span {
-    font-size: 15px;
-    color: #665750;
-}
-
-.instagram-bio {
-    white-space: pre-wrap;
-    font-family: "League Spartan", sans-serif;
-    font-size: 19px;
-    line-height: 1.5;
-    margin-top: 25px;
-}
-
-.instagram-profile .instagram-follow {
+.AboutSheena > .Sheena {
+    grid-column: 1;
+    grid-row: 1 / span 3;
     display: block;
-    text-align: center;
-    margin-top: 25px;
+    position: static;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    object-position: center top;
+    border-radius: 16px;
+    border: 1px solid rgba(243, 232, 220, 0.18);
+    box-sizing: border-box;
 }
-
-@media (max-width: 600px) {
-
-    .instagram-profile {
-        padding: 20px;
-    }
-
-    .instagram-pfp {
-        width: 85px;
-        height: 85px;
-    }
-
-    .instagram-profile-header {
-        gap: 15px;
-    }
-
-    .instagram-profile-info h2 {
-        font-size: 24px;
-    }
-
-    .instagram-stats {
-        gap: 12px;
-    }
-
-    .instagram-stats strong {
-        font-size: 18px;
-    }
-}
-/* =====================================
-   STUDIO SHEEN - ABOUT PAGE
-===================================== */
-
-.about-page {
-    --cream: #F3EEE7;
-    --warm-cream: #F3E8DC;
-    --maroon: #8C4F4D;
-    --dark-maroon: #693B39;
-    --dark: #171719;
-
-    background-color: var(--cream);
-    color: var(--dark);
-}
-
-.about-page h1,
-.about-page h2,
-.about-page h3 {
-    font-family: "Josefin Sans", sans-serif;
-    font-weight: 300;
-}
-
-.about-page h1 {
-    font-size: clamp(45px, 6vw, 85px);
+.AboutSheena > .AboutStudio {
+    grid-column: 2;
+    grid-row: 1;
+    position: static;
+    align-self: end;
+    margin: 0;
+    font-size: clamp(42px, 4vw, 72px);
     line-height: 1.1;
-    margin-bottom: 25px;
-}
-
-.about-page h2 {
-    font-size: clamp(32px, 4vw, 60px);
-    line-height: 1.2;
-    margin-bottom: 20px;
-}
-
-.about-page p,
-.about-page li {
-    font-family: "League Spartan", sans-serif;
-    font-size: 20px;
-    line-height: 1.6;
-}
-
-.about-page .about-eyebrow {
-    color: var(--maroon);
-    font-size: 14px;
-    font-weight: 500;
-    letter-spacing: 4px;
-    margin-bottom: 20px;
-}
-
-.about-line {
-    width: 80px;
-    height: 2px;
-    background-color: var(--maroon);
-    margin: 25px 0;
-}
-
-.about-description {
-    max-width: 650px;
-    margin: 0 auto 45px;
-    color: #665750;
-}
-
-
-/* Shared Links and Buttons */
-
-.about-button {
-    display: inline-block;
-    background-color: var(--maroon);
-    color: var(--cream);
-    padding: 18px 30px;
-    border-radius: 4px;
-    font-family: "Josefin Sans", sans-serif;
-    font-size: 17px;
-    margin-top: 25px;
-    text-decoration: none;
-    transition: background-color 0.3s,
-                transform 0.3s;
-}
-
-.about-button:hover {
-    background-color: var(--dark-maroon);
-    transform: translateY(-3px);
-}
-
-.about-button-outline {
-    display: inline-block;
-    padding: 17px 30px;
-    border: 1px solid var(--cream);
-    color: var(--cream);
-    border-radius: 4px;
-    font-family: "Josefin Sans", sans-serif;
-    font-size: 17px;
-    transition: 0.3s;
-}
-
-.about-button-outline:hover {
-    background-color: var(--cream);
-    color: var(--maroon);
-}
-
-
-/* =====================================
-   MEET SHEENA
-===================================== */
-
-.about-intro {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    align-items: center;
-    gap: 70px;
-    max-width: 1400px;
-    padding: 100px 6%;
-    margin: 0 auto;
-}
-
-.about-portrait {
-    width: 100%;
-    position: relative;
-    margin: 0;
-}
-
-.about-portrait img {
-    display: block;
-    position: relative;
-    width: 100%;
-    aspect-ratio: 4 / 5;
-    object-fit: cover;
-    border-radius: 4px;
-    z-index: 1;
-}
-
-.about-portrait::before {
-    content: "";
-    position: absolute;
-    top: 20px;
-    left: -20px;
-    width: 100%;
-    height: 100%;
-    border: 2px solid var(--maroon);
-    border-radius: 4px;
-    pointer-events: none;
-}
-
-.about-intro-text {
-    margin: 0;
-}
-
-.about-intro-text p {
-    margin-bottom: 20px;
-}
-
-
-/* =====================================
-   STUDIO SHEEN EXPERIENCE
-===================================== */
-
-.about-experience {
-    background-color: var(--warm-cream);
-    padding: 90px 6%;
-    text-align: center;
-}
-
-.about-values {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    max-width: 1200px;
-    gap: 25px;
-    margin: 0 auto;
-}
-
-.about-value {
-    width: 100%;
-    height: 100%;
-    padding: 40px 25px;
-    background-color: var(--cream);
-    border: 1px solid #D8CCC0;
-    border-radius: 6px;
-    transition: transform 0.3s,
-                box-shadow 0.3s;
-}
-
-.about-value:hover {
-    transform: translateY(-6px);
-    box-shadow: 0 10px 25px #17171910;
-}
-
-.about-value .material-symbols-outlined {
-    font-size: 48px;
-    color: var(--maroon);
-    display: block;
-    margin-bottom: 25px;
-}
-
-.about-value h3 {
-    font-size: 28px;
-    margin-bottom: 15px;
-}
-
-.about-value p {
-    font-size: 18px;
-    color: #665750;
-}
-
-
-/* =====================================
-   PROFESSIONAL EXPERIENCE
-===================================== */
-
-.about-professional {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    align-items: center;
-    max-width: 1400px;
-    gap: 70px;
-    padding: 100px 6%;
-    margin: 0 auto;
-}
-
-.about-professional-text {
-    margin: 0;
-}
-
-.about-professional-text p {
-    margin-bottom: 20px;
-}
-
-.about-professional > img {
-    display: block;
-    width: 100%;
-    aspect-ratio: 4 / 5;
-    object-fit: cover;
-    border-radius: 4px;
-}
-
-.about-specialties {
-    list-style: none;
-    padding: 0;
-    margin: 25px 0;
-}
-
-.about-specialties li {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    margin: 15px 0;
-}
-
-.about-specialties .material-symbols-outlined {
-    color: var(--maroon);
-    margin: 0;
-    font-size: 24px;
-}
-
-
-/* =====================================
-   SALON GALLERY
-===================================== */
-
-.about-gallery-section {
-    background-color: var(--warm-cream);
-    padding: 90px 6%;
-    text-align: center;
-}
-
-.about-gallery {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 18px;
-    max-width: 1200px;
-    margin: 0 auto 20px;
-}
-
-.about-gallery img {
-    display: block;
-    width: 100%;
-    height: 100%;
-    aspect-ratio: 4 / 3;
-    object-fit: cover;
-    border-radius: 5px;
-}
-
-
-/* =====================================
-   FREQUENTLY ASKED QUESTIONS
-===================================== */
-
-.about-faq-section {
-    padding: 90px 6%;
-    text-align: center;
-}
-
-.about-faq-list {
-    max-width: 900px;
-    margin: 0 auto;
     text-align: left;
 }
-
-.about-faq {
-    border-bottom: 1px solid #D8CCC0;
+.AboutSheena > .SheenaText {
+    grid-column: 2;
+    grid-row: 2;
+    position: static;
+    width: auto;
+    max-width: 60ch;
     margin: 0;
-}
-
-.about-faq summary {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 20px;
-    padding: 25px 5px;
-    cursor: pointer;
-    list-style: none;
-    font-family: "Josefin Sans", sans-serif;
-    font-size: 22px;
+    font-family: Arial, sans-serif;
+    font-size: clamp(17px, 1.3vw, 20px);
     font-weight: 400;
-    transition: color 0.3s;
+    line-height: 1.65;
+    white-space: pre-line;
 }
-
-.about-faq summary::-webkit-details-marker {
-    display: none;
-}
-
-.about-faq summary::after {
-    content: "+";
-    font-size: 30px;
-    font-weight: 300;
-    color: var(--maroon);
-}
-
-.about-faq[open] summary::after {
-    content: "−";
-}
-
-.about-faq summary:hover {
-    color: var(--maroon);
-}
-
-.about-faq p {
-    padding: 0 30px 25px 5px;
-    font-size: 19px;
-    color: #665750;
-}
-
-.about-faq a {
-    color: var(--maroon);
-    text-decoration: underline;
-}
-
-
-/* =====================================
-   CALL TO ACTION
-===================================== */
-
-.about-cta {
-    background-color: var(--maroon);
-    color: var(--cream);
-    text-align: center;
-    padding: 100px 6%;
-}
-
-.about-cta > p:first-child {
-    font-size: 14px;
-    letter-spacing: 4px;
-    margin-bottom: 25px;
-}
-
-.about-cta h2 {
-    color: var(--cream);
-    max-width: 800px;
-    margin: 0 auto 20px;
-}
-
-.about-cta-links {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 15px;
-    margin-top: 30px;
-}
-
-.about-cta-links a {
+.AboutSheena > .MoreButton {
+    grid-column: 2;
+    grid-row: 3;
+    position: static;
+    justify-self: start;
+    align-self: start;
+    width: auto;
+    height: auto;
     margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 4px;
+}
+.AboutSheena > .MoreButton a {
+    display: block;
+    padding: 16px 28px;
+    color: #fff;
+    text-decoration: none;
+    font-size: 14px;
+    letter-spacing: 0.04em;
+}
+@media (max-width: 760px) {
+    .AboutSheena { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto; padding: 64px 24px; }
+    .AboutSheena > .AboutStudio { grid-column: 1; grid-row: 1; }
+    .AboutSheena > .Sheena { grid-column: 1; grid-row: 2; max-width: 420px; justify-self: center; }
+    .AboutSheena > .SheenaText { grid-column: 1; grid-row: 3; }
+    .AboutSheena > .MoreButton { grid-column: 1; grid-row: 4; }
 }
 
-.about-cta .about-button {
-    background-color: var(--cream);
-    color: var(--maroon);
+/* More page */
+.more-page { background: #f3eee7; color: #292426; }
+.more-page h1, .more-page h2, .more-page p, .more-page figure { margin: 0; }
+.more-page h1, .more-page h2 { font-family: "Josefin Sans", sans-serif; font-weight: 400; line-height: 1.08; letter-spacing: -0.025em; }
+.more-page h1 { font-size: clamp(3rem, 6vw, 5.5rem); margin-bottom: 1.5rem; }
+.more-page h2 { font-size: clamp(2.2rem, 4vw, 3.6rem); }
+.more-page p { font-family: Arial, sans-serif; font-size: clamp(1rem, 1.1vw, 1.125rem); line-height: 1.7; }
+.more-page .more-kicker { color: #804b4e; font-family: "League Spartan", sans-serif; font-size: 0.78rem; font-weight: 600; letter-spacing: 0.12em; line-height: 1.3; text-transform: uppercase; margin-bottom: 1.25rem; }
+.more-page .more-link { display: inline-flex; align-items: center; gap: 0.65rem; margin: 1.2rem 0 0; padding: 0.35rem 0; border-bottom: 1px solid currentColor; color: #713e42; font-family: "League Spartan", sans-serif; font-size: 1rem; font-weight: 600; text-decoration: none; }
+.more-page .more-link:hover { color: #a05e63; }
+.more-page .more-link:focus-visible { outline: 2px solid currentColor; outline-offset: 5px; }
+.more-intro, .more-studio { max-width: 1200px; margin: 0 auto; padding: clamp(3.5rem, 7vw, 7rem) clamp(1.5rem, 5vw, 4rem); }
+.more-intro { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr); gap: clamp(2.5rem, 6vw, 6rem); align-items: center; }
+.more-intro-copy { max-width: 560px; margin: 0; }
+.more-intro-copy p:not(.more-kicker), .more-work p:not(.more-kicker), .more-visit p:not(.more-kicker) { margin: 0 0 1rem; }
+.more-intro > img { display: block; width: 100%; max-height: 620px; aspect-ratio: 4 / 5; object-fit: cover; object-position: center; margin: 0; }
+.more-work { background: #e8ddd3; }
+.more-work-inner { max-width: 1200px; margin: 0 auto; padding: clamp(3.5rem, 7vw, 6rem) clamp(1.5rem, 5vw, 4rem); display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr); gap: clamp(2rem, 6vw, 6rem); }
+.more-work-inner > div, .more-visit > div { margin: 0; }
+.more-studio-heading { display: flex; justify-content: space-between; align-items: end; gap: 2rem; margin: 0 0 2rem; }
+.more-studio-heading > div { margin: 0; }
+.more-photos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; margin: 0; }
+.more-photos img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; margin: 0; }
+.more-photos figcaption { margin-top: 0.65rem; color: #675d5b; font: 0.85rem Arial, sans-serif; }
+.more-visit { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr); gap: clamp(2rem, 6vw, 6rem); padding: clamp(3.5rem, 7vw, 6rem) max(1.5rem, calc((100% - 1072px) / 2)); background: #342d2d; color: #f7f1e9; }
+.more-visit .more-kicker { color: #e1b7ac; }
+.more-visit .more-link { color: #f7f1e9; }
+.more-visit .more-link:hover { color: #e1b7ac; }
+@media (max-width: 760px) {
+    .more-intro, .more-work-inner, .more-visit { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
+    .more-intro > img { max-height: none; }
+    .more-studio-heading { display: block; }
+    .more-photos { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
 }
-
-.about-cta .about-button:hover {
-    background-color: #E3D8CC;
-}
-
-
-/* =====================================
-   RESPONSIVE DESIGN
-===================================== */
-
-@media (max-width: 900px) {
-
-    .about-intro,
-    .about-professional {
-        grid-template-columns: 1fr;
-        gap: 40px;
-        padding: 60px 7%;
-    }
-
-    .about-portrait,
-    .about-professional > img {
-        max-width: 500px;
-        margin: 0 auto;
-    }
-
-    .about-values {
-        grid-template-columns: 1fr;
-        max-width: 550px;
-    }
-
-    .about-intro-text,
-    .about-professional-text {
-        text-align: center;
-    }
-
-    .about-line {
-        margin: 25px auto;
-    }
-
-    .about-specialties {
-        width: fit-content;
-        margin: 25px auto;
-        text-align: left;
-    }
-
-}
-
-@media (max-width: 600px) {
-
-    .about-intro,
-    .about-professional,
-    .about-experience,
-    .about-gallery-section,
-    .about-faq-section,
-    .about-cta {
-        padding: 50px 6%;
-    }
-
-    .about-portrait::before {
-        top: 10px;
-        left: -10px;
-    }
-
-    .about-page p {
-        font-size: 18px;
-    }
-
-    .about-gallery {
-        gap: 10px;
-    }
-
-    .about-faq summary {
-        font-size: 18px;
-    }
-
-    .about-cta-links {
-        flex-direction: column;
-        max-width: 300px;
-        margin: 30px auto 0;
-    }
-
-}
-
-@media (prefers-reduced-motion: reduce) {
-
-    .about-page * {
-        transition: none;
-    }
-
-}
+/* Pricing */
+.pricing-videos { display: grid; grid-template-columns: repeat(2, minmax(0, 360px)); justify-content: center; align-items: start; gap: 1.5rem; box-sizing: border-box; width: 100%; padding: clamp(3.5rem, 7vw, 6rem) 1.5rem; background: #f7f1e9; }
+.pricing-title { grid-column: 1 / -1; margin: 0 0 1rem; color: #342d2d; text-align: center; font-family: Georgia, serif; font-size: clamp(2.8rem, 5vw, 4.5rem); font-weight: 400; }
+.pricing-video { display: block; width: 100%; height: auto; background: #342d2d; border: 1px solid #cbbcb0; border-radius: 4px; box-shadow: 0 12px 30px rgba(52, 45, 45, 0.12); }
+.pricing-videos + .site-footer, .more-page + .site-footer { margin-top: 0; }
+@media (max-width: 720px) { .pricing-videos { grid-template-columns: minmax(0, 420px); } }
+/* Location */
+.location-page { background: #e6ded8; color: #342d2d; }
+.location-visit { max-width: 1200px; margin: 0 auto; padding: clamp(3.5rem, 7vw, 7rem) clamp(1.5rem, 5vw, 4rem); display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr); align-items: center; gap: clamp(2rem, 6vw, 6rem); }
+.location-copy { margin: 0; }
+.location-kicker { margin: 0 0 1.25rem; color: #9b5f4b; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; }
+.location-copy h1 { margin: 0 0 2rem; font-size: clamp(2.8rem, 5vw, 4.5rem); font-weight: 400; line-height: 1.05; }
+.location-copy address { font-style: normal; font-size: 1.2rem; line-height: 1.7; }
+.location-directions { display: inline-flex; align-items: center; gap: 1rem; margin-top: 2rem; padding: 1rem 1.4rem; background: #342d2d; color: #f7f1e9; text-decoration: none; font-weight: 600; }
+.location-directions:hover { background: #704b3e; }
+.location-directions:focus-visible { outline: 2px solid #704b3e; outline-offset: 4px; }
+.location-photo { margin: 0; }
+.location-photo img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.location-photo figcaption { margin-top: 0.65rem; color: #675d5b; font: 0.85rem Arial, sans-serif; }
+.location-page + .site-footer { margin-top: 0; }
+@media (max-width: 760px) { .location-visit { grid-template-columns: minmax(0, 1fr); gap: 2.5rem; } }
+.location-photo iframe { display: block; box-sizing: border-box; width: 100%; height: auto; aspect-ratio: 4 / 3; margin: 0; border: 8px solid #f7f1e9; outline: 1px solid #cbbcb0; border-radius: 3px; box-shadow: 0 12px 30px rgba(52, 45, 45, 0.12); }
